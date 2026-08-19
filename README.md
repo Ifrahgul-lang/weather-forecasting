@@ -6,7 +6,11 @@ Completed as part of an assessment for **[The Product Manager Accelerator (PMA)]
  
 ## Demo Video
  
-📺 [Weather Trend Forecasting — Demo Video](#) *(replace with your actual video link)*
+📺 [Weather Trend Forecasting — Demo Video](https://drive.google.com/file/d/1uyXCqc0gpc9Pg7AAzBJfHrp9aGIPIH7e/view?usp=sharing)
+ 
+## Presentation
+ 
+📊 [Weather Trend Forecasting — Slides](https://docs.google.com/presentation/d/1vpSJ6CkmksiOV99K207FtKZHQVw0iv6M/edit?usp=sharing)
  
 ## Project Overview
  
