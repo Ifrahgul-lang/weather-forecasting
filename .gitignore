@@ -1,0 +1,7 @@
+data/raw/*.csv
+data/processed/*.parquet
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/

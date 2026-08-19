@@ -1,0 +1,118 @@
+# Default pipeline configuration for the weather-trend-forecasting project.
+# This file is DATA, not code -- adapting the pipeline to a different weather
+# dataset (or updating a threshold) means editing this file, not src/*.py.
+
+random_seed: 42
+
+paths:
+  raw_data: "data/raw/GlobalWeatherRepository.csv"
+  processed_dir: "data/processed"
+  figures_dir: "reports/figures"
+
+# Locations need this many post-cleaning daily records to enter the
+# forecasting universe.
+min_records_for_forecasting: 700
+
+# Sentinel value the source uses for missing numeric readings.
+missing_value_sentinel: -9999
+
+# Columns actually needed downstream (selective load keeps memory low).
+columns_to_load:
+  - country
+  - location_name
+  - latitude
+  - longitude
+  - timezone
+  - last_updated_epoch
+  - last_updated
+  - temperature_celsius
+  - feels_like_celsius
+  - wind_kph
+  - wind_degree
+  - wind_direction
+  - gust_kph
+  - pressure_mb
+  - precip_mm
+  - humidity
+  - cloud
+  - visibility_km
+  - uv_index
+  - condition_text
+  - moon_phase
+  - moon_illumination
+  - air_quality_Carbon_Monoxide
+  - air_quality_Ozone
+  - air_quality_Nitrogen_dioxide
+  - air_quality_Sulphur_dioxide
+  - air_quality_PM2.5
+  - air_quality_PM10
+  - air_quality_us-epa-index
+  - air_quality_gb-defra-index
+
+# String-typed columns loaded WITHOUT pandas' default NA-token guessing.
+# (Some datasets have real values -- e.g. a place literally named "Nan" --
+# that look like missing-value tokens; guard against that here, not by
+# convention.)
+string_columns:
+  - country
+  - location_name
+
+category_columns:
+  - timezone
+  - condition_text
+  - wind_direction
+  - moon_phase
+
+# Tier-1 universal physical plausibility bounds: [low, high]. A value outside
+# this range is impossible anywhere on Earth for a near-surface station and
+# is treated as a measurement/pipeline error, not a genuine observation.
+# Use null for "no upper/lower bound".
+physical_bounds:
+  temperature_celsius: [-70.0, 58.0]
+  feels_like_celsius: [-80.0, 85.0]
+  wind_kph: [0.0, 320.0]
+  gust_kph: [0.0, 320.0]
+  pressure_mb: [870.0, 1090.0]
+  humidity: [0.0, 100.0]
+  cloud: [0.0, 100.0]
+  precip_mm: [0.0, 500.0]
+  visibility_km: [0.0, 50.0]
+  uv_index: [0.0, 20.0]
+  air_quality_Carbon_Monoxide: [0.0, null]
+  air_quality_Ozone: [0.0, null]
+  air_quality_Nitrogen_dioxide: [0.0, null]
+  air_quality_Sulphur_dioxide: [0.0, null]
+  air_quality_PM2.5: [0.0, null]
+  air_quality_PM10: [0.0, null]
+
+# Columns where a negative value is physically impossible, checked
+# independently of the general bounds table above (catches e.g. -1848.15
+# PM10 readings that would otherwise just look like "very low").
+non_negative_columns:
+  - air_quality_Carbon_Monoxide
+  - air_quality_Ozone
+  - air_quality_Nitrogen_dioxide
+  - air_quality_Sulphur_dioxide
+  - air_quality_PM2.5
+  - air_quality_PM10
+  - precip_mm
+  - wind_kph
+  - gust_kph
+  - visibility_km
+  - humidity
+  - cloud
+
+# Pressure exception: (country, location_name) pairs where station-level
+# (non-sea-level-reduced) pressure legitimately drops below the global
+# pressure floor because of elevation.
+pressure_high_altitude:
+  floor: 750.0
+  locations:
+    - ["Ethiopia", "Addis Ababa"]
+    - ["Kenya", "Nairobi"]
+    - ["Uganda", "Kampala"]
+    - ["Rwanda", "Kigali"]
+    - ["Madagascar", "Antananarivo"]
+    - ["Namibia", "Windhoek"]
+    - ["Mexico", "Mexico City"]
+    - ["Iran", "Tehran"]

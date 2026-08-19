@@ -1,0 +1,38 @@
+{
+  "_comment": "Dataset-specific findings from the Phase 1 audit of GlobalWeatherRepository.csv. This file is regenerated/edited per-dataset -- it is NOT part of the reusable pipeline logic in src/.",
+
+  "corrupted_glitch_rows": {
+    "_comment": "One-time upstream scraper glitch on 2024-06-25 and 2024-07-13: non-English/mistranslated country names paired with the wrong location_name. Matched by exact (country, last_updated) pair and dropped outright -- not recoverable geography.",
+    "rows": [
+      ["USA United States of America", "2024-06-25 07:15"],
+      ["USA United States of America", "2024-06-25 08:15"],
+      ["USA United States of America", "2024-06-25 22:15"],
+      ["Malásia", "2024-07-13 21:00"],
+      ["Komoren", "2024-07-13 16:00"],
+      ["كولومبيا", "2024-07-13 08:00"],
+      ["Estonie", "2024-07-13 16:00"],
+      ["Гватемала", "2024-07-13 07:00"],
+      ["Inde", "2024-07-13 18:30"],
+      ["Letonia", "2024-07-13 16:00"],
+      ["Польша", "2024-07-13 15:00"],
+      ["Mexique", "2024-07-13 06:00"],
+      ["Polônia", "2024-07-13 15:00"],
+      ["Marrocos", "2024-07-13 14:00"],
+      ["Турция", "2024-07-13 16:00"],
+      ["Saint-Vincent-et-les-Grenadines", "2024-07-13 09:00"],
+      ["Saudi Arabien", "2024-07-13 16:00"],
+      ["Südkorea", "2024-07-13 22:00"],
+      ["Bélgica", "2024-07-13 15:00"],
+      ["Turkménistan", "2024-07-13 18:00"],
+      ["火鸡", "2024-07-13 16:00"],
+      ["Jemen", "2024-07-13 16:00"]
+    ]
+  },
+
+  "known_location_quirks": {
+    "_comment": "Persistent (not one-time) location/country mislabeling that we cannot safely auto-correct. Flagged in the cleaning report, never silently dropped or fixed.",
+    "pairs": [
+      ["Indonesia", "Laos"]
+    ]
+  }
+}
